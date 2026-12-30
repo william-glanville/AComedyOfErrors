@@ -1,4 +1,8 @@
-# <img src="logo.png" alt="Crest: jester with a 99.7% complete scroll, weary scribe, comedy and tragedy masks, motto Semper Prope Perfectum" height="72" align="absmiddle"> The Prompt That Ate the Project
+<p align="center">
+  <img src="logo.png" alt="Crest: jester with a 99.7% complete scroll, weary scribe, comedy and tragedy masks, motto Semper Prope Perfectum" width="75%">
+</p>
+
+<h1 align="center">The Prompt That Ate the Project</h1>
 
 *An AI-Assisted Software Development Experience* — **Semper prope perfectum.**
 
