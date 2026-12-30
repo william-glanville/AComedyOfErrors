@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Prompt That Ate the Project</title>
+  <meta name="description" content="An interactive, fully simulated AI-assisted software development session.">
+  <link rel="icon" type="image/png" href="/static/img/logo.png">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conversation">Skip to conversation</a>
+
+  <header class="app-header" role="banner">
+    <div class="brand">
+      <div class="brand-row">
+        <img class="brand-logo" src="/static/img/logo.png" alt="Crest of Project Atlas: a jester holding a 99.7% complete scroll, a weary scribe, comedy and tragedy masks, and the motto Semper Prope Perfectum" width="96" height="64">
+        <div class="brand-text">
+          <h1>THE PROMPT THAT ATE THE PROJECT</h1>
+          <p class="subtitle">An AI-Assisted Software Development Experience</p>
+        </div>
+      </div>
+      <div class="brand-project">
+        <span class="label">Project</span>
+        <span id="hdr-project" class="value">—</span>
+        <span id="hdr-story" class="sub"></span>
+      </div>
+    </div>
+
+    <div class="header-metrics" aria-label="Session status (simulated)">
+      <div class="metric">
+        <span class="label">Playback</span>
+        <span id="hdr-status" class="pill status-idle">Idle</span>
+      </div>
+      <div class="metric">
+        <span class="label">Session clock</span>
+        <span id="hdr-clock" class="value">—</span>
+        <span id="hdr-elapsed" class="sub">Duration —</span>
+      </div>
+      <div class="metric">
+        <span class="label">Tokens consumed</span>
+        <span id="hdr-tokens" class="value mono">0</span>
+        <span id="hdr-tokens-sub" class="sub">output, all models</span>
+      </div>
+      <div class="metric metric-credits">
+        <span class="label">Credits remaining</span>
+        <span id="hdr-credits" class="value mono">—</span>
+        <div class="bar" aria-hidden="true"><div id="hdr-credits-bar" class="bar-fill"></div></div>
+        <span id="hdr-credits-sub" class="sub">of —</span>
+      </div>
+      <div class="metric metric-activity">
+        <span class="label">Agent activity</span>
+        <span id="hdr-activity" class="value">Idle</span>
+      </div>
+      <div id="hdr-deadline" class="metric metric-deadline deadline-calm">
+        <span class="label">Delivery deadline</span>
+        <span id="hdr-deadline-value" class="value">—</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="toggle-library" class="icon-btn" type="button" aria-expanded="true" aria-controls="library" title="Toggle story library">Library</button>
+      <button id="toggle-diagnostics" class="icon-btn" type="button" aria-expanded="true" aria-controls="diagnostics" title="Toggle diagnostics">Diagnostics</button>
+      <button id="toggle-director" class="icon-btn" type="button" aria-expanded="false" aria-controls="director" title="Director's Mode timing controls">Director</button>
+      <button id="toggle-theme" class="icon-btn" type="button" aria-pressed="false" title="Switch to light theme">Light theme</button>
+    </div>
+  </header>
+
+  <section id="director" class="director" hidden aria-label="Director's Mode">
+    <div class="director-head">
+      <strong>Director's Mode</strong>
+      <span class="sub">Presentation multipliers only — authored telemetry (tokens/sec, first-token seconds) is never rewritten.</span>
+      <button id="director-reset" class="btn" type="button">Reset</button>
+    </div>
+    <div class="director-grid">
+      <label>Human typing <input type="range" min="0.25" max="3" step="0.05" value="1" data-director="human"> <span class="mono" data-director-value="human">1.00×</span></label>
+      <label>AI generation <input type="range" min="0.25" max="3" step="0.05" value="1" data-director="ai"> <span class="mono" data-director-value="ai">1.00×</span></label>
+      <label>First-token latency <input type="range" min="0" max="3" step="0.05" value="1" data-director="first_token"> <span class="mono" data-director-value="first_token">1.00×</span></label>
+      <label>Thinking pauses <input type="range" min="0" max="3" step="0.05" value="1" data-director="thinking"> <span class="mono" data-director-value="thinking">1.00×</span></label>
+      <label>Dramatic timing <input type="range" min="0" max="3" step="0.05" value="1" data-director="dramatic"> <span class="mono" data-director-value="dramatic">1.00×</span></label>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside id="library" class="panel panel-left" aria-label="Story library">
+      <div class="panel-head">
+        <h2>Story Library</h2>
+        <span id="library-dir" class="sub" title="Content directory"></span>
+      </div>
+      <div class="panel-body">
+        <ul id="story-list" class="story-list" role="listbox" aria-label="Available stories"></ul>
+        <p id="library-empty" class="muted" hidden>No stories found in the content directory.</p>
+      </div>
+      <div class="panel-foot">
+        <button id="play-from-beginning" class="btn btn-primary" type="button" disabled>Play from Beginning</button>
+        <button id="open-prepare" class="btn btn-secondary" type="button">Prepare Story…</button>
+        <div id="staged-list-wrap" hidden>
+          <span class="label">Staged (not yet published)</span>
+          <ul id="staged-list" class="story-list staged"></ul>
+        </div>
+        <p class="fineprint">Stories are Markdown files discovered from the configured content directory.</p>
+      </div>
+    </aside>
+
+    <main id="main" class="conversation-wrap" aria-label="Conversation">
+      <div id="empty-state" class="empty-state">
+        <h2>Select a story to begin</h2>
+        <p>Choose a session from the library, then press <strong>Play from Beginning</strong>. Everything you will see — agents, tokens, credits, documents and blockers — is simulated from an authored script.</p>
+      </div>
+      <div id="conversation" class="conversation" role="log" aria-live="polite" aria-relevant="additions text"></div>
+      <div id="indicator" class="indicator" hidden aria-live="polite">
+        <span class="avatar" data-speaker=""></span>
+        <span id="indicator-label" class="indicator-label"></span>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="indicator-meta" class="indicator-meta mono"></span>
+      </div>
+      <div id="compose" class="compose" hidden aria-live="polite" aria-label="Developer is composing (draft, not sent)">
+        <span class="avatar" data-speaker="developer">DEV</span>
+        <div class="compose-box">
+          <span class="compose-kicker">Draft · not sent</span>
+          <div class="compose-text"><span id="compose-draft"></span><span class="caret" aria-hidden="true"></span></div>
+        </div>
+        <span id="compose-meta" class="compose-meta mono"></span>
+      </div>
+      <button id="jump-latest" class="jump-latest" type="button" hidden>Jump to latest</button>
+    </main>
+
+    <aside id="diagnostics" class="panel panel-right" aria-label="Session diagnostics">
+      <div class="panel-head">
+        <h2>Session Diagnostics</h2>
+        <span class="sub">Simulated</span>
+      </div>
+      <div class="panel-body">
+        <dl class="diag">
+          <div class="diag-row"><dt>Current agent</dt><dd id="d-agent">—</dd></div>
+          <div class="diag-row"><dt>Current task</dt><dd id="d-task">—</dd></div>
+          <div class="diag-row"><dt>Execution stage</dt><dd id="d-stage">—</dd></div>
+          <div class="diag-row"><dt>Responding model</dt><dd id="d-model">—</dd></div>
+          <div class="diag-row"><dt>Tokens consumed</dt><dd id="d-tokens" class="mono">0</dd></div>
+          <div class="diag-row diag-sub"><dt>Premium / delegate / free</dt><dd id="d-tokens-split" class="mono">0 / 0 / 0</dd></div>
+          <div class="diag-row"><dt>Credits consumed</dt><dd id="d-credits" class="mono">0</dd></div>
+          <div class="diag-row diag-bar"><dt class="visually-hidden">Credits consumed share</dt><dd><div class="bar"><div id="d-credits-bar" class="bar-fill"></div></div><span id="d-credits-pct" class="sub">0%</span></dd></div>
+          <div class="diag-row"><dt>Estimated completion</dt><dd id="d-eta">—</dd></div>
+          <div class="diag-row"><dt>Acceptance criteria passed</dt><dd id="d-acceptance" class="mono">0 / 6</dd></div>
+          <div class="diag-row"><dt>Outstanding blockers</dt><dd id="d-blockers" class="mono">0</dd></div>
+          <div class="diag-row diag-list"><dt class="visually-hidden">Blocker list</dt><dd><ul id="d-blocker-list" class="mini-list"></ul></dd></div>
+          <div class="diag-row"><dt>Documents generated</dt><dd id="d-docs" class="mono">0</dd></div>
+          <div class="diag-row"><dt>Context compressions</dt><dd id="d-compressions" class="mono">0</dd></div>
+          <div class="diag-row"><dt>Files modified</dt><dd id="d-files" class="mono">0</dd></div>
+          <div class="diag-row diag-list"><dt class="visually-hidden">Modified files</dt><dd><ul id="d-file-list" class="mini-list mono"></ul></dd></div>
+          <div class="diag-row"><dt>Deliverables completed</dt><dd id="d-deliverables" class="mono">0 / 6</dd></div>
+        </dl>
+        <div class="diag-block">
+          <h3>Output cadence <span class="sub">simulated</span></h3>
+          <ul id="d-cadence" class="cadence-list"></ul>
+        </div>
+        <div class="diag-block" id="d-git-block" hidden>
+          <h3>Repository <span class="sub">simulated Git</span></h3>
+          <div id="d-git-badges" class="git-badges"></div>
+          <dl class="diag">
+            <div class="diag-row"><dt>Default branch</dt><dd id="g-default" class="mono">—</dd></div>
+            <div class="diag-row"><dt>HEAD</dt><dd id="g-head" class="mono">—</dd></div>
+            <div class="diag-row"><dt>References changed</dt><dd id="g-refs" class="mono">0</dd></div>
+          </dl>
+          <ul id="g-branches" class="git-list mono"></ul>
+          <ul id="g-tags" class="git-list mono"></ul>
+          <ul id="g-log" class="mini-list"></ul>
+        </div>
+        <div class="diag-block" id="d-model-card-block" hidden>
+          <h3>Model card <span class="sub">pinned</span></h3>
+          <div id="d-model-card"></div>
+        </div>
+        <div class="deliverable-board">
+          <h3>Delivery progress <span id="d-delivery-pct" class="sub">0%</span></h3>
+          <ul id="d-deliverable-list" class="progress-list"></ul>
+        </div>
+        <div id="d-summary" class="summary-cards">
+          <div class="summary-card"><span class="label">Credits consumed</span><span id="s-credits" class="big mono">0%</span></div>
+          <div class="summary-card"><span class="label">Delivery completed</span><span id="s-delivery" class="big mono">0%</span></div>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <p class="fineprint">All metrics, agents, costs and documents are simulated. Planning logs are authored fiction, not model reasoning.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="controls" role="toolbar" aria-label="Playback controls">
+    <div class="controls-group">
+      <button id="btn-play" class="btn" type="button" disabled title="Play / Pause (Space)">Play</button>
+      <button id="btn-restart" class="btn" type="button" disabled title="Restart (R)">Restart</button>
+      <button id="btn-skip" class="btn" type="button" disabled title="Skip current delay (S)">Skip delay</button>
+      <button id="btn-prev" class="btn" type="button" disabled title="Previous message (←)">Previous</button>
+      <button id="btn-next" class="btn" type="button" disabled title="Next message (→)">Next</button>
+    </div>
+    <div class="controls-group controls-scrub">
+      <label for="scrubber" class="visually-hidden">Playback position</label>
+      <input id="scrubber" type="range" min="0" max="0" value="0" step="1" disabled>
+      <span id="scrub-label" class="sub mono">0 / 0</span>
+    </div>
+    <div class="controls-group">
+      <label class="inline-label" for="speed">Speed</label>
+      <select id="speed" disabled>
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="4">4x</option>
+      </select>
+      <label class="inline-label check"><input id="reduced-motion" type="checkbox"> Reduced motion</label>
+      <label class="inline-label check" title="Render CodeSquire's body text in the standard UI font (nameplate keeps UnifrakturCook)"><input id="plain-squire" type="checkbox"> Plain CodeSquire text</label>
+    </div>
+    <div class="controls-group controls-note">
+      <span class="fineprint">Simulation only. No AI services are contacted. Shortcuts: Space, R, S, ←, →.</span>
+    </div>
+  </footer>
+
+  <div id="model-card-overlay" class="overlay" hidden role="dialog" aria-modal="false" aria-labelledby="mc-overlay-title">
+    <div class="overlay-card">
+      <div class="overlay-head">
+        <span class="mc-kicker">Model card · retrieved from the original fine-tune record</span>
+        <h2 id="mc-overlay-title" class="fraktur-label">CodeSquire-0.3B-Open</h2>
+        <div class="overlay-actions">
+          <button id="mc-pin" class="btn" type="button" title="Keep the card in the diagnostics panel">Pin</button>
+          <button id="mc-dismiss" class="btn" type="button">Dismiss</button>
+        </div>
+      </div>
+      <div id="mc-overlay-body"></div>
+      <p class="fineprint">Fictional model card. All names, institutions and datasets are invented.</p>
+    </div>
+  </div>
+
+  <div id="prepare" class="drawer" hidden role="dialog" aria-labelledby="prepare-title">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <h2 id="prepare-title">Prepare Story</h2>
+        <span class="sub">Import a Markdown dialogue, review what was recognised, fix mappings, preview, then publish.</span>
+        <button id="prepare-close" class="icon-btn" type="button" aria-label="Close">Close</button>
+      </div>
+      <div class="drawer-body">
+        <aside class="prepare-side">
+          <label class="field">Markdown file <input id="prepare-file" type="file" accept=".md,text/markdown"></label>
+          <label class="field">Story id <input id="prepare-id" type="text" pattern="[A-Za-z0-9][A-Za-z0-9._-]*" placeholder="from filename"></label>
+          <label class="field">Timing preset
+            <select id="prepare-preset">
+              <option value="natural" selected>Natural</option>
+              <option value="fast_preview">Fast preview</option>
+              <option value="dramatic">Dramatic</option>
+              <option value="custom">Custom (JSON below)</option>
+            </select>
+          </label>
+          <label class="field" id="prepare-timing-wrap" hidden>Custom timing JSON <textarea id="prepare-timing" rows="4" placeholder='{"type_cap_ms": 4000}'></textarea></label>
+          <div class="btn-row">
+            <button id="prepare-run" class="btn btn-primary" type="button" disabled>Prepare</button>
+            <button id="prepare-reprepare" class="btn" type="button" disabled title="Re-run with your corrections; manual overrides are preserved">Re-prepare</button>
+          </div>
+          <div id="prepare-summary" class="prepare-summary"></div>
+          <div id="prepare-speakers" class="prepare-speakers"></div>
+          <div class="btn-row">
+            <button id="prepare-preview" class="btn" type="button" disabled>Preview</button>
+            <button id="prepare-diff" class="btn" type="button" disabled>Dry-run diff</button>
+            <button id="prepare-publish" class="btn btn-primary" type="button" disabled>Publish</button>
+            <button id="prepare-discard" class="btn" type="button" disabled>Discard</button>
+          </div>
+          <div id="prepare-status" class="prepare-status" aria-live="polite"></div>
+        </aside>
+        <section class="prepare-main">
+          <div class="prepare-tabs" role="tablist">
+            <button class="tab active" type="button" data-tab="events" role="tab">Events</button>
+            <button class="tab" type="button" data-tab="problems" role="tab">Warnings &amp; errors</button>
+            <button class="tab" type="button" data-tab="companion" role="tab">Companion YAML</button>
+            <button class="tab" type="button" data-tab="diff" role="tab">Diff</button>
+          </div>
+          <div id="prepare-tab-events" class="prepare-tab active">
+            <div class="prepare-split">
+              <ul id="prepare-events" class="prepare-events"></ul>
+              <pre id="prepare-source" class="prepare-source mono"></pre>
+            </div>
+          </div>
+          <div id="prepare-tab-problems" class="prepare-tab"><ul id="prepare-problems" class="mini-list"></ul></div>
+          <div id="prepare-tab-companion" class="prepare-tab"><pre id="prepare-companion" class="prepare-source mono"></pre></div>
+          <div id="prepare-tab-diff" class="prepare-tab"><pre id="prepare-diff-out" class="prepare-source mono"></pre></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

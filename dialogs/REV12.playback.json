@@ -1,0 +1,51 @@
+{
+  "story": {
+    "title": "The Squire's Instructions (draft 12)",
+    "subtitle": "Part VIII, revision 12",
+    "description": "The earliest surviving draft: dialogue only, no planning logs. Loaded entirely by the default Markdown parser with a JSON companion that only sets the budget anchors.",
+    "project": "Project Atlas",
+    "order": 3,
+    "credits_limit": 8000,
+    "deadline": "Friday 17:00",
+    "acceptance_total": 6,
+    "deliverables": [
+      "Report mapping patch",
+      "CSV export",
+      "Integration evidence",
+      "Release archive",
+      "SHA-256 manifest",
+      "Deployment handover"
+    ]
+  },
+  "sections": {
+    "FINAL MEDIEVAL STATUS REPORT": { "kind": "report", "speaker": "EconomyCoder", "presentation": "ledger" },
+    "AUTOMATED CLOSEOUT": { "kind": "report", "speaker": "Platform Notice", "presentation": "closeout" }
+  },
+  "events": [
+    {
+      "match": { "kind": "section", "title": "ACT II: THE MIRROR" },
+      "state": { "jump": true, "tokens_premium": 118000, "tokens_delegate": 300000, "credits_used": 5320, "documents_generated": 23, "context_compressions": 3 }
+    },
+    {
+      "match": { "speaker": "Primary Agent", "starts_with": "We have consumed 5,680" },
+      "state": { "tokens_premium": 126000, "tokens_delegate": 320000, "credits_used": 5680, "acceptance_passed": 0 }
+    },
+    {
+      "match": { "speaker": "Primary Agent", "starts_with": "I can proceed, but I have only 190" },
+      "state": { "credits_remaining": 190 }
+    },
+    {
+      "match": { "speaker": "EconomyCoder", "starts_with": "The six scrolls draw nigh" },
+      "set": { "presentation": "deliverables" }
+    },
+    {
+      "match": { "speaker": "Platform Notice", "starts_with": "**BLOCKER: Account usage limit reached.**" },
+      "set": { "presentation": "deadpan", "hold_ms": 5000 },
+      "state": { "jump": true, "credits_remaining": 0, "session_status": "blocked" }
+    },
+    {
+      "match": { "kind": "system", "title": "SESSION TERMINATED" },
+      "set": { "story_time": "Friday 17:01" }
+    }
+  ]
+}

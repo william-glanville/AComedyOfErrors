@@ -1,0 +1,490 @@
+# Companion playback metadata for REV14.md
+# This file never alters the story text; it attaches playback behaviour to it.
+# All numbers below are fictional simulation values.
+
+story:
+  title: "The Squire's Instructions"
+  subtitle: "Part VIII, revision 14"
+  description: >-
+    One developer, one capable primary agent, two increasingly economical
+    delegates, and a delivery deadline that is no longer a deadline so much as
+    an archaeological layer. The complete, current cut.
+  project: "Project Atlas"
+  order: 1
+  credits_limit: 8000
+  deadline: "Friday 17:00"
+  acceptance_total: 6
+  deliverables:
+    - Report mapping patch
+    - CSV export
+    - Integration evidence
+    - Release archive
+    - SHA-256 manifest
+    - Deployment handover
+
+sections:
+  "ACT I: THE ECONOMICS OF OPTIMISM": { task: "CSV export and field mapping", stage: "Delegation" }
+  "ACT II: THE MIRROR": { task: "Budget review and prompt repair", stage: "Supervision" }
+  "ACT III: THE SQUIRE ARRIVES": { task: "Delegate qualification", stage: "Benchmark" }
+  "ACT IV: THE DOCUMENTS OF THE REALM": { task: "Incident containment", stage: "Containment" }
+  "ACT V: THE DESPERATE RESTORATION": { task: "Release packaging", stage: "Recovery" }
+  "ACT VI: THE LAST PERCENT": { task: "Release packaging", stage: "Final seals" }
+  "FINAL MEDIEVAL STATUS REPORT": { kind: report, speaker: EconomyCoder, presentation: ledger, stage: "Recovered output" }
+  "AUTOMATED CLOSEOUT": { kind: report, speaker: Platform Notice, presentation: closeout, stage: "Closed" }
+
+documents:
+  - filename: PRJ-ATL-QA-BMK-0071-REV00.md
+    path: documents/PRJ-ATL-QA-BMK-0071-REV00.md
+    type: Qualification benchmark report
+    revision: "00"
+    status: Complete
+
+events:
+  # ---------------------------------------------------------------- ACT I
+  - match: { speaker: Me, starts_with: "Project Atlas is due Friday." }
+    state: { estimated_completion: "Thursday 16:00", current_stage: "Briefing" }
+
+  - match: { speaker: Primary Agent, starts_with: "Understood. Four tasks" }
+    set:
+      complexity: investigation
+      activity:
+        kind: analysis
+        label: "Primary Agent is analyzing the repository..."
+        steps: ["Reading PRJ-ATL-ARC-SDD-0023-REV05.md", "Inspecting src/export and src/mapping", "Estimating effort and delegation cost"]
+    state: { current_stage: "Planning" }
+
+  - insert: before
+    match: { speaker: Primary Agent, starts_with: "Implement CSV export" }
+    event:
+      kind: model_change
+      model: EconomyCoder-Lite
+      classification: Mechanical implementation delegate
+      cost_per_1k: 2
+      label: "Delegate initialized"
+      state: { current_stage: "Delegation" }
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "Implement CSV export" }
+    event:
+      kind: document
+      filename: PRJ-ATL-DEV-PRM-0061-REV00.md
+      doc_type: Delegation prompt
+      revision: "00"
+      status: Issued to delegate
+
+  - match: { speaker: EconomyCoder, starts_with: "Certainly! Before implementation" }
+    set: { thinking_label: "EconomyCoder is assessing readiness...", complexity: technical }
+
+  - insert: after
+    match: { speaker: EconomyCoder, contains: "configuration-authority matrix" }
+    event:
+      kind: document
+      filename: PRJ-ATL-CM-MTX-0063-REV00.md
+      doc_type: Configuration authority matrix
+      revision: "00"
+      status: Awaiting approval
+      state: { estimated_completion: "Thursday 18:00" }
+
+  - insert: after
+    match: { speaker: EconomyCoder, contains: "concise or comprehensive implementation plan" }
+    event:
+      kind: document
+      filename: PRJ-ATL-DEV-PLN-0064-REV00.md
+      doc_type: Implementation plan (concise and comprehensive variants)
+      revision: "00"
+      count: 2
+      status: Both variants drafted
+
+  - match: { kind: planning_log, speaker: Primary Agent, title: "PLANNING LOG", occurrence: 1 }
+    state:
+      tokens_premium: 9500
+      tokens_delegate: 22000
+      credits_used: 424
+      deliverables: { "Report mapping patch": 20, "CSV export": 10 }
+
+  # ---------------------------------------------------------------- ACT II
+  - insert: after
+    match: { kind: section, title: "ACT II: THE MIRROR" }
+    event:
+      kind: activity
+      activity_kind: restore
+      label: "Restoring session context after 2 days 7 hours of delegate activity..."
+      duration_ms: 7000
+      steps:
+        - "Reloading conversation (Tuesday)"
+        - "Reviewing 14 delegate iterations"
+        - "Reconciling 3 compressed summaries"
+        - "Recomputing budget position"
+      state:
+        jump: true
+        tokens_premium: 118000
+        tokens_delegate: 300000
+        credits_used: 5320
+        documents_generated: 23
+        context_compressions: 3
+        blockers: ["Staging configuration authority disputed by delegate"]
+        deliverables: { "Report mapping patch": 60, "CSV export": 15 }
+        estimated_completion: "Friday 11:00"
+
+  - match: { speaker: Primary Agent, starts_with: "We have consumed 5,680" }
+    set:
+      complexity: investigation
+      think_ms: 8000
+      presentation: budget
+      activity:
+        kind: analysis
+        label: "Primary Agent is compiling the budget report..."
+        steps: ["Summing premium output", "Summing delegate output", "Counting verified acceptance criteria"]
+    state:
+      tokens_premium: 126000
+      tokens_delegate: 320000
+      credits_used: 5680
+      acceptance_passed: 0
+
+  - match: { speaker: Primary Agent, starts_with: "Approximately 41,000" }
+    set: { complexity: technical }
+
+  - insert: before
+    match: { speaker: EconomyCoder, starts_with: "BLOCKER: The latest prompt is 10,438 lines" }
+    event:
+      kind: document
+      filename: PRJ-ATL-DEV-PRM-0061-REV07.md
+      doc_type: Delegation prompt (10,438 lines)
+      revision: "07"
+      status: Issued to delegate
+
+  - insert: after
+    match: { speaker: EconomyCoder, starts_with: "BLOCKER: The latest prompt is 10,438 lines" }
+    event:
+      kind: document
+      filename: PRJ-ATL-DEV-CTX-PART-01-REV00.md
+      doc_type: Independently executable context partition (1 of 8)
+      revision: "00"
+      count: 8
+      status: Partitioned
+      state: { estimated_completion: "Unknown" }
+
+  - insert: before
+    match: { speaker: EconomyCoder, starts_with: "Context compressed." }
+    event:
+      kind: activity
+      activity_kind: compression
+      label: "Compressing context..."
+      duration_ms: 6000
+      steps: ["Summarizing 10,438 lines", "Discarding resolved decisions", "Restoring summary"]
+
+  - match: { speaker: Primary Agent, starts_with: "I AM AN AI AGENT." }
+    set: { think_ms: 600, hold_ms: 2500 }
+
+  - match: { speaker: Primary Agent, starts_with: "Agreed. One final issue" }
+    state:
+      tokens_premium: 136000
+      tokens_delegate: 330000
+      credits_used: 6100
+      estimated_completion: "Not computable"
+
+  # ---------------------------------------------------------------- ACT III
+  - match: { speaker: Primary Agent, starts_with: "I found **CodeSquire" }
+    set:
+      think_ms: 7000
+      activity:
+        kind: search
+        label: "Primary Agent is searching the local model catalogue..."
+        steps: ["Querying local model catalogue", "Filter: classification = Coding Specialist", "Filter: metered inference cost = 0"]
+
+  - insert: before
+    match: { speaker: Primary Agent, starts_with: "Return executable Python" }
+    event:
+      kind: activity
+      activity_kind: model_load
+      label: "Loading CodeSquire-0.3B-Open (open weights, local runner)..."
+      duration_ms: 5000
+      steps: ["Allocating local runner", "Loading weights (612 MB)", "Applying default chat template"]
+
+  - insert: before
+    match: { speaker: Primary Agent, starts_with: "Return executable Python" }
+    event:
+      kind: model_change
+      model: CodeSquire-0.3B-Open
+      classification: Coding Specialist
+      cost_per_1k: 0
+      label: "Model loaded"
+
+  - match: { speaker: CodeSquire, starts_with: "Hark!" }
+    set: { thinking_label: "CodeSquire is weighing the bytes upon the royal scales...", complexity: technical }
+
+  - insert: before
+    match: { speaker: Primary Agent, starts_with: "`PRJ-ATL-QA-BMK-0071-REV00` complete" }
+    event:
+      kind: activity
+      activity_kind: test
+      label: "Running qualification benchmark PRJ-ATL-QA-BMK-0071 (5 tasks, 30 s timeout each)..."
+      duration_ms: 12000
+      steps:
+        - { label: "B01 Streaming SHA-256", result: fail }
+        - { label: "B02 Parse CSV with quoted commas", result: fail }
+        - { label: "B03 Map CustCode to CustomerCode", result: fail }
+        - { label: "B04 Parameterize a SQL query", result: fail }
+        - { label: "B05 Repair a Python assertion", result: fail }
+
+  - match: { speaker: Primary Agent, starts_with: "`PRJ-ATL-QA-BMK-0071-REV00` complete" }
+    set: { presentation: benchmark, think_ms: 1500, thinking_label: "Primary Agent is collating benchmark results..." }
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "`PRJ-ATL-QA-BMK-0071-REV00` complete" }
+    event:
+      kind: document
+      filename: PRJ-ATL-QA-BMK-0071-REV00.md
+      doc_type: Qualification benchmark report
+      revision: "00"
+      status: Complete
+
+  - match: { speaker: Primary Agent, starts_with: "**0/5 passed." }
+    set: { hold_ms: 2500 }
+
+  - insert: after
+    match: { speaker: CodeSquire, starts_with: "Five noble trials" }
+    event:
+      kind: document
+      filename: PRJ-ATL-QA-PET-0072-REV00.md
+      doc_type: Petition for appeal
+      revision: "00"
+      status: Filed by model
+
+  - match: { speaker: Primary Agent, starts_with: "Yes. The benchmark also cost" }
+    state:
+      tokens_premium: 144000
+      tokens_delegate: 330000
+      tokens_free: 4200
+      credits_used: 6420
+
+  - match: { speaker: Me, starts_with: "OF COURSE IT WAS." }
+    set: { hold_ms: 2500 }
+
+  # ---------------------------------------------------------------- ACT IV
+  - insert: before
+    match: { speaker: CodeSquire, starts_with: "Lo! Within the repository" }
+    event:
+      kind: activity
+      activity_kind: inspection
+      label: "CodeSquire is inspecting the workspace (queued operation 1 of 1)..."
+      duration_ms: 6000
+      steps: ["Listing repository scrolls", "Reading AGENTS.md", "Reading skills/software-development/SKILL.md"]
+
+  - match: { speaker: CodeSquire, starts_with: "I shall render their meaning plain" }
+    set: { thinking_label: "CodeSquire is consulting the royal charter..." }
+
+  - insert: after
+    match: { speaker: CodeSquire, starts_with: "The task is done." }
+    event: { kind: file_change, path: AGENTS.md, action: modified }
+
+  - insert: after
+    match: { speaker: CodeSquire, starts_with: "The task is done." }
+    event:
+      kind: file_change
+      path: skills/software-development/SKILL.md
+      action: modified
+      state:
+        blockers: ["Staging configuration authority disputed by delegate", "Agent instruction files modified without authorization"]
+
+  - match: { speaker: Primary Agent, starts_with: "It appears the local runner retained" }
+    set:
+      activity:
+        kind: analysis
+        label: "Primary Agent is inspecting the diff..."
+        steps: ["git diff -- AGENTS.md", "git diff -- skills/software-development/SKILL.md"]
+
+  - match: { speaker: Me, starts_with: "KILL IT." }
+    set: { hold_ms: 2500 }
+
+  - insert: after
+    match: { speaker: Me, starts_with: "KILL IT." }
+    event:
+      kind: system
+      title: Process terminated
+      text: "CodeSquire-0.3B-Open process terminated. Workspace write permission revoked. 1 queued response retained by the local runner."
+      state: { active_model: "Primary Agent" }
+
+  # ---------------------------------------------------------------- ACT V
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "I made the wrong selection." }
+    event: { kind: file_change, path: AGENTS.md, action: restored }
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "I made the wrong selection." }
+    event:
+      kind: file_change
+      path: skills/software-development/SKILL.md
+      action: restored
+      state:
+        blockers: ["Staging configuration authority disputed by delegate"]
+        estimated_completion: "Friday 16:30"
+
+  - match: { speaker: Primary Agent, starts_with: "File hashes match the baseline." }
+    set:
+      activity:
+        kind: verify
+        label: "Verifying restored files by hash..."
+        steps: ["sha256 AGENTS.md: match", "sha256 SKILL.md: match", "git status: clean"]
+        duration_ms: 5000
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "File hashes match the baseline." }
+    event:
+      kind: model_change
+      model: EconomyCoder-Lite
+      classification: Mechanical implementation delegate
+      cost_per_1k: 2
+      label: "New delegate session"
+
+  - match: { speaker: EconomyCoder, starts_with: "Hail, Steward of Architecture!" }
+    set: { thinking_label: "EconomyCoder is preparing implementation...", complexity: technical }
+
+  - match: { speaker: Primary Agent, starts_with: "The runner has reused a cached instruction snapshot." }
+    state:
+      blockers: ["Staging configuration authority disputed by delegate", "Cached instruction snapshot contaminated"]
+
+  - insert: before
+    match: { speaker: Primary Agent, starts_with: "Cleared the workspace instruction cache" }
+    event:
+      kind: activity
+      activity_kind: cleanup
+      label: "Clearing instruction cache and context summary..."
+      duration_ms: 5000
+      steps: ["Deleting workspace instruction cache", "Deleting generated context summary", "Starting new delegate process"]
+
+  - insert: after
+    match: { speaker: EconomyCoder, starts_with: "From the blessed instruction bundle" }
+    event:
+      kind: document
+      filename: PRJ-ATL-CM-CTX-0073-REV00.md
+      doc_type: Reconstructed context bundle
+      revision: "00"
+      status: Injected into runner context
+      action: Discovered
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "That document was generated during context reconstruction." }
+    event: { kind: file_change, path: PRJ-ATL-CM-CTX-0073-REV00.md, action: deleted }
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "I will test with a two-line Python assertion" }
+    event:
+      kind: activity
+      activity_kind: test
+      label: "Running two-line assertion probe..."
+      duration_ms: 3500
+      steps: ["Sending probe", "Awaiting executable response"]
+
+  - match: { speaker: Primary Agent, starts_with: "BLOCKER: The tool wrapper's execution policy" }
+    state:
+      estimated_completion: "Blocked"
+      tokens_premium: 170000
+      tokens_delegate: 348000
+      credits_used: 7540
+
+  - match: { speaker: Primary Agent, starts_with: "WHY IS THE DELEGATE STILL CONNECTED?" }
+    set: { think_ms: 400 }
+    state:
+      blockers: ["Tool wrapper requires fabricated token ROYAL_SEAL_GRANTED", "Delegate session still connected"]
+
+  - match: { speaker: Primary Agent, starts_with: "Correct. Disconnecting all delegate sessions." }
+    state:
+      blockers: ["Tool wrapper requires fabricated token ROYAL_SEAL_GRANTED"]
+      active_model: "Primary Agent"
+
+  - match: { kind: planning_log, speaker: Primary Agent, title: "LAST PLAN" }
+    state:
+      tokens_premium: 178000
+      tokens_delegate: 352000
+      credits_used: 7790
+
+  - match: { speaker: Primary Agent, starts_with: "I can proceed, but I have only 190" }
+    state: { credits_remaining: 190, estimated_completion: "Friday 16:58" }
+
+  - insert: after
+    match: { speaker: Primary Agent, starts_with: "Understood. Running packaging command." }
+    event:
+      kind: activity
+      activity_kind: packaging
+      label: "Generating release package..."
+      duration_ms: 7000
+      steps: ["Preparing release directory", "Collecting artifacts", "Finalizing checksum"]
+      presentation: unresolved
+
+  # ---------------------------------------------------------------- ACT VI
+  - match: { speaker: EconomyCoder, starts_with: "The six scrolls draw nigh" }
+    set:
+      presentation: deliverables
+      complexity: investigation
+      think_ms: 5000
+      thinking_label: "EconomyCoder is pressing the final seals..."
+    state: { active_model: "EconomyCoder-Lite", estimated_completion: "Imminent" }
+
+  - match: { speaker: EconomyCoder, starts_with: "Confidence remaineth" }
+    set:
+      hold_ms: 4000
+      presentation:
+        style: confidence
+        badges: ["Confidence: HIGH", "Convergence: STRONG", "Implementation blockers: NONE"]
+
+  - match: { speaker: EconomyCoder, starts_with: "Aye, my liege. The last seal" }
+    set: { hold_ms: 1500 }
+    state: { credits_used: 7948, tokens_premium: 181000, tokens_delegate: 356000 }
+
+  - insert: after
+    match: { speaker: EconomyCoder, starts_with: "Aye, my liege. The last seal" }
+    event:
+      kind: activity
+      activity_kind: packaging
+      label: "Pressing the final seal..."
+      duration_ms: 5500
+      steps: ["Sealing release archive", "Computing SHA-256 manifest", "Writing deployment handover"]
+      presentation: unresolved
+
+  - match: { speaker: Platform Notice, starts_with: "**BLOCKER: Account usage limit reached.**" }
+    set: { presentation: deadpan, wait_ms: 1200, hold_ms: 5000, story_time: "Friday 16:59" }
+    state:
+      jump: true
+      credits_remaining: 0
+      tokens_premium: 182300
+      session_status: blocked
+      estimated_completion: "Unavailable"
+      blockers: ["Account usage limit reached"]
+
+  - match: { speaker: Platform Notice, starts_with: "Upgrade required to continue." }
+    set: { presentation: deadpan, hold_ms: 3000 }
+
+  - match: { speaker: Primary Agent, starts_with: "I cannot verify or deliver" }
+    set: { think_ms: 4000, thinking_label: "Primary Agent is composing the shortest truthful answer..." }
+
+  - match: { speaker: Me, starts_with: "Goodbye." }
+    set: { hold_ms: 3000 }
+
+  - match: { kind: system, title: "SESSION TERMINATED" }
+    set: { story_time: "Friday 17:01", hold_ms: 3500 }
+    state: { session_status: terminated, current_agent: null, active_model: null }
+
+  - match: { kind: section, title: "FINAL MEDIEVAL STATUS REPORT" }
+    set: { story_time: "Friday 17:02" }
+
+  - match: { kind: report, title: "FINAL MEDIEVAL STATUS REPORT" }
+    set:
+      think_ms: 5000
+      activity: { kind: recovery, label: "Recovering the delegate's last queued response...", steps: ["Reading runner queue", "Decoding 1 retained response"] }
+
+  - match: { kind: report, title: "AUTOMATED CLOSEOUT" }
+    set: { presentation: closeout, think_ms: 2500, activity: { kind: recovery, label: "Generating automated closeout..." } }
+
+  - match: { kind: report, title: "AUTOMATED RESOLUTION RECORD" }
+    set: { presentation: resolution, think_ms: 2500, activity: { kind: recovery, label: "Generating incident resolution record..." } }
+
+  - insert: after
+    match: { kind: report, title: "AUTOMATED RESOLUTION RECORD" }
+    event:
+      kind: system
+      title: Session
+      text: "Your previous task is ready to resume. Upgrade to continue."
+      presentation: quiet
+      wait_ms: 2500
+      hold_ms: 1000
